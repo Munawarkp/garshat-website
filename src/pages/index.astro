@@ -1,0 +1,808 @@
+---
+// src/pages/index.astro
+const siteTitle = "Garshat Atar | غرشة عطر للزجاج — Wholesale Perfume Bottles & Packaging in Riyadh";
+const whatsappNumber = "966554343042"; // Replace with your actual WhatsApp number
+
+const products = [
+  {
+    id: "royal-100",
+    name: "Royal Cylinder 100ml",
+    nameAr: "رويال سلندر ١٠٠ مل",
+    moq: "MOQ: 500 pcs",
+    neck: "15mm Crimp",
+    variants: [
+      { label: "Emerald", hex: "#064e3b", cap: "#d4af37", glass: "linear-gradient(145deg, #0b6e52, #032b20)" },
+      { label: "Matte Black", hex: "#1c1917", cap: "#c5a059", glass: "linear-gradient(145deg, #2c2825, #0f0e0d)" },
+      { label: "Crystal Clear", hex: "#e7e5e4", cap: "#d4af37", glass: "linear-gradient(145deg, rgba(255,255,255,0.9), rgba(220,216,208,0.6))" },
+    ],
+  },
+  {
+    id: "oud-square-50",
+    name: "Oud Reserve Square 50ml",
+    nameAr: "عود ريزيرف مربع ٥٠ مل",
+    moq: "MOQ: 300 pcs",
+    neck: "18mm Screw",
+    variants: [
+      { label: "Gold Frost", hex: "#d4af37", cap: "#1c1917", glass: "linear-gradient(145deg, #e7c96a, #9e7e24)" },
+      { label: "Emerald", hex: "#064e3b", cap: "#d4af37", glass: "linear-gradient(145deg, #0b6e52, #032b20)" },
+      { label: "Smoke Grey", hex: "#57534e", cap: "#d4af37", glass: "linear-gradient(145deg, #78716c, #292524)" },
+    ],
+  },
+  {
+    id: "crown-cap-pack",
+    name: "Weighted Zamac Caps & Pumps",
+    nameAr: "أغطية زاماك فاخرة وبخاخات",
+    moq: "MOQ: 1,000 pcs",
+    neck: "15mm / 18mm",
+    variants: [
+      { label: "Brushed Gold", hex: "#d4af37", cap: "#b59226", glass: "linear-gradient(145deg, #ebd07a, #b59226)" },
+      { label: "Matte Black", hex: "#1c1917", cap: "#44403c", glass: "linear-gradient(145deg, #3a3532, #12100f)" },
+      { label: "Deep Emerald", hex: "#064e3b", cap: "#d4af37", glass: "linear-gradient(145deg, #0c6f53, #03291f)" },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>{siteTitle}</title>
+    <meta
+      name="description"
+      content="Wholesale perfume bottles, caps, pumps, and packaging accessories in Riyadh, Saudi Arabia. Direct sourcing for perfume companies, shops, and online brands."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <header class="nav" id="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-en">GARSHAT ATAR</span>
+          <span class="brand-ar">غرشة عطر للزجاج</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#catalog">Catalog</a>
+          <a href="#why-us">Wholesale</a>
+          <a href="#reels">Reels</a>
+          <a
+            class="btn-nav"
+            href={`https://wa.me/${whatsappNumber}?text=Hello%20Garshat%20Atar,%20I%20would%20like%20a%20wholesale%20quote.`}
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp Quote
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO: Garzumi Animation + Touch Sensitive + Scroll Walk -->
+      <section class="hero" id="hero-stage">
+        <div class="hero-glow"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy scroll-walk" data-speed="0.12">
+            <p class="eyebrow">RIYADH WHOLESALE PACKAGING</p>
+            <h1>
+              Luxury Perfume Bottles,
+              <span class="gold-text">Caps &amp; Accessories</span>
+            </h1>
+            <p class="subtitle">
+              Supplying perfume companies, retail shops, and online fragrance brands across Saudi Arabia.
+              <strong>Bottles &amp; packaging only — never perfume.</strong>
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-primary">Explore Bottles</a>
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=Hi%20Garshat%20Atar,%20please%20share%20your%20wholesale%20catalog.`}
+                target="_blank"
+                rel="noopener"
+                class="btn-ghost"
+              >
+                Request Price List
+              </a>
+            </div>
+            <p class="touch-hint">Tip: Move cursor or swipe the bottle to inspect</p>
+          </div>
+
+          <!-- Interactive 3D / Garzumi Stage -->
+          <div class="garzumi-wrap scroll-walk" data-speed="-0.15">
+            <div class="garzumi-card" id="garzumi-bottle" tabindex="0" aria-label="Interactive perfume bottle display">
+              <div class="halo-ring ring-1"></div>
+              <div class="halo-ring ring-2"></div>
+
+              <div class="bottle-assembly">
+                <div class="bottle-cap"></div>
+                <div class="bottle-collar"></div>
+                <div class="bottle-body">
+                  <div class="bottle-shine"></div>
+                  <div class="bottle-label">
+                    <span>GARSHAT</span>
+                    <small>100 ML</small>
+                  </div>
+                </div>
+                <div class="bottle-shadow"></div>
+              </div>
+
+              <div class="floating-badge badge-top">Direct Import</div>
+              <div class="floating-badge badge-bottom">MOQ Friendly</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG: Interactive Colour Switching -->
+      <section class="section" id="catalog">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">PACKAGING COLLECTION</p>
+            <h2>Tap to Switch Finish &amp; Colour</h2>
+            <p class="muted">Compare emerald, matte black, gold, and clear glass options before ordering bulk stock.</p>
+          </div>
+
+          <div class="product-grid">
+            {products.map((p, idx) => (
+              <article class="product-card reveal" data-product={p.id} style={`--delay: ${idx * 90}ms`}>
+                <div class="product-visual">
+                  <div
+                    class="mini-bottle"
+                    data-preview
+                    style={`--glass: ${p.variants[0].glass}; --cap: ${p.variants[0].cap};`}
+                  >
+                    <div class="mini-cap"></div>
+                    <div class="mini-body"></div>
+                  </div>
+                </div>
+
+                <div class="product-info">
+                  <div class="product-meta">
+                    <span>{p.moq}</span>
+                    <span>{p.neck}</span>
+                  </div>
+                  <h3>{p.name}</h3>
+                  <p class="ar-name">{p.nameAr}</p>
+
+                  <div class="swatches" role="group" aria-label={`Colour options for ${p.name}`}>
+                    {p.variants.map((v, vIdx) => (
+                      <button
+                        type="button"
+                        class={`swatch ${vIdx === 0 ? "active" : ""}`}
+                        style={`background: ${v.hex};`}
+                        title={v.label}
+                        aria-label={v.label}
+                        data-glass={v.glass}
+                        data-cap={v.cap}
+                        data-label={v.label}
+                      />
+                    ))}
+                  </div>
+                  <p class="variant-label" data-variant-label>{p.variants[0].label}</p>
+
+                  <a
+                    class="btn-card"
+                    data-wa-link
+                    href={`https://wa.me/${whatsappNumber}?text=Hello%20Garshat%20Atar,%20I%20want%20a%20quote%20for%20${encodeURIComponent(p.name)}%20(${encodeURIComponent(p.variants[0].label)}).`}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Ask Wholesale Price
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- WHOLESALE STRIP -->
+      <section class="section emerald-band" id="why-us">
+        <div class="container features-grid">
+          <div class="feature reveal">
+            <h3>Built for Brands</h3>
+            <p>Consistent glass clarity, heavy bases, and tight-seal crimp/screw pumps for professional filling.</p>
+          </div>
+          <div class="feature reveal" style="--delay: 80ms">
+            <h3>Riyadh Supply</h3>
+            <p>Direct sourcing from China with wholesale quantities tailored for startups and established houses.</p>
+          </div>
+          <div class="feature reveal" style="--delay: 160ms">
+            <h3>Complete Packaging</h3>
+            <p>Pair your bottles with matching Zamac caps, atomizers, collars, and box-ready accessories.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REELS / VIDEO SHOWCASE -->
+      <section class="section" id="reels">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">IN MOTION</p>
+            <h2>Latest Bottle &amp; Cap Reels</h2>
+            <p class="muted">Drop your compressed MP4 reels here with <code>preload="none"</code> to keep loading ultra-fast.</p>
+          </div>
+          <div class="reels-grid">
+            <div class="reel-card reveal">
+              <div class="reel-placeholder">
+                <span>9:16 Reel Slot</span>
+                <small>Heavy Base 100ml</small>
+              </div>
+            </div>
+            <div class="reel-card reveal" style="--delay: 80ms">
+              <div class="reel-placeholder">
+                <span>9:16 Reel Slot</span>
+                <small>Gold Zamac Cap</small>
+              </div>
+            </div>
+            <div class="reel-card reveal" style="--delay: 160ms">
+              <div class="reel-placeholder">
+                <span>9:16 Reel Slot</span>
+                <small>Oud Packaging Line</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>GARSHAT ATAR — غرشة عطر للزجاج</strong>
+          <p class="muted">Wholesale Perfume Bottles, Caps &amp; Accessories · Riyadh, Saudi Arabia</p>
+        </div>
+        <a
+          class="btn-primary"
+          href={`https://wa.me/${whatsappNumber}?text=Hello%20Garshat%20Atar,%20let's%20discuss%20a%20wholesale%20order.`}
+          target="_blank"
+          rel="noopener"
+        >
+          Chat on WhatsApp
+        </a>
+      </div>
+    </footer>
+
+    <style>
+      :root {
+        --emerald: #064e3b;
+        --emerald-deep: #032b20;
+        --gold: #d4af37;
+        --gold-soft: #e6c96c;
+        --ivory: #faf8f3;
+        --ink: #1c1917;
+        --muted: #57534e;
+        --card: #ffffff;
+        --radius: 20px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Poppins", "Tajawal", system-ui, sans-serif;
+        background: var(--ivory);
+        color: var(--ink);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: min(1160px, 92%);
+        margin: 0 auto;
+      }
+
+      /* Navbar */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(250, 248, 243, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(6, 78, 59, 0.08);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 0;
+        gap: 1rem;
+      }
+      .brand {
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .brand-en {
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--emerald);
+        font-size: 0.95rem;
+      }
+      .brand-ar {
+        font-family: "Tajawal", sans-serif;
+        font-size: 0.82rem;
+        color: #9e7e24;
+        font-weight: 600;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .btn-nav {
+        background: var(--emerald);
+        color: #fff !important;
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .btn-nav:hover { background: var(--emerald-deep); transform: translateY(-1px); }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: calc(100svh - 68px);
+        display: grid;
+        align-items: center;
+        padding: 2.5rem 0 4rem;
+        background:
+          radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.16), transparent 45%),
+          radial-gradient(circle at 15% 80%, rgba(6, 78, 59, 0.12), transparent 45%),
+          var(--ivory);
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2.5rem;
+        align-items: center;
+      }
+      .eyebrow {
+        letter-spacing: 0.2em;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--emerald);
+        margin: 0 0 0.75rem;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+        line-height: 1.1;
+        margin: 0 0 1rem;
+        color: var(--emerald-deep);
+      }
+      .gold-text { color: #b58d1e; display: block; }
+      .subtitle {
+        font-size: 1rem;
+        color: var(--muted);
+        max-width: 48ch;
+        margin: 0 0 1.75rem;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+      }
+      .btn-primary, .btn-ghost {
+        text-decoration: none;
+        padding: 0.85rem 1.45rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .btn-primary {
+        background: var(--emerald);
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(6, 78, 59, 0.22);
+      }
+      .btn-primary:hover { transform: translateY(-2px); }
+      .btn-ghost {
+        border: 1.5px solid var(--emerald);
+        color: var(--emerald);
+      }
+      .touch-hint {
+        margin-top: 1.25rem;
+        font-size: 0.78rem;
+        color: #78716c;
+      }
+
+      /* Garzumi Interactive Stage */
+      .garzumi-wrap {
+        display: grid;
+        place-items: center;
+        perspective: 1200px;
+      }
+      .garzumi-card {
+        position: relative;
+        width: min(360px, 84vw);
+        aspect-ratio: 4 / 5;
+        border-radius: 32px;
+        background: linear-gradient(155deg, #064e3b 0%, #032b20 100%);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 30px 60px rgba(3, 43, 32, 0.28);
+        display: grid;
+        place-items: center;
+        transform-style: preserve-3d;
+        transition: transform 0.12s ease-out;
+        touch-action: none;
+        cursor: grab;
+        user-select: none;
+      }
+      .garzumi-card:active { cursor: grabbing; }
+      .halo-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        pointer-events: none;
+      }
+      .ring-1 { width: 72%; aspect-ratio: 1; animation: spinSlow 24s linear infinite; }
+      .ring-2 { width: 90%; aspect-ratio: 1; border-style: dashed; animation: spinSlow 36s linear infinite reverse; }
+
+      .bottle-assembly {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translateZ(45px);
+        animation: floatGarzumi 4.5s ease-in-out infinite;
+      }
+      .bottle-cap {
+        width: 58px;
+        height: 48px;
+        border-radius: 8px 8px 4px 4px;
+        background: linear-gradient(135deg, #f3dc89, #b58d1e 60%, #7a5d0c);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      }
+      .bottle-collar {
+        width: 34px;
+        height: 14px;
+        background: linear-gradient(90deg, #d4af37, #f5e29e, #a17d18);
+      }
+      .bottle-body {
+        position: relative;
+        width: 148px;
+        height: 178px;
+        border-radius: 22px 22px 14px 14px;
+        background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(6, 78, 59, 0.55) 45%, rgba(2, 26, 20, 0.92));
+        border: 1.5px solid rgba(212, 175, 55, 0.5);
+        backdrop-filter: blur(6px);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        box-shadow: inset 0 0 28px rgba(212, 175, 55, 0.16), 0 18px 36px rgba(0, 0, 0, 0.45);
+      }
+      .bottle-shine {
+        position: absolute;
+        inset: -20% auto -20% -35%;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+        transform: skewX(-18deg);
+        animation: sheen 5s ease-in-out infinite;
+      }
+      .bottle-label {
+        width: 72%;
+        padding: 0.7rem 0.4rem;
+        border: 1px solid rgba(212, 175, 55, 0.65);
+        background: rgba(250, 248, 243, 0.95);
+        text-align: center;
+        border-radius: 6px;
+        color: var(--emerald-deep);
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+      .bottle-label span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; }
+      .bottle-label small { font-size: 0.6rem; color: #9e7e24; letter-spacing: 0.12em; }
+      .bottle-shadow {
+        width: 120px;
+        height: 16px;
+        margin-top: 14px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.42);
+        filter: blur(8px);
+      }
+
+      .floating-badge {
+        position: absolute;
+        background: rgba(250, 248, 243, 0.95);
+        color: var(--emerald-deep);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+        transform: translateZ(70px);
+      }
+      .badge-top { top: 20px; left: -12px; }
+      .badge-bottom { bottom: 24px; right: -12px; }
+
+      /* Sections */
+      .section { padding: 4.5rem 0; }
+      .section-head {
+        text-align: center;
+        max-width: 60ch;
+        margin: 0 auto 2.5rem;
+      }
+      .section-head h2 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        color: var(--emerald-deep);
+      }
+      .muted { color: var(--muted); }
+
+      /* Product Grid */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .product-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid rgba(6, 78, 59, 0.08);
+        box-shadow: 0 14px 32px rgba(28, 25, 23, 0.05);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease;
+      }
+      .product-card:hover { transform: translateY(-4px); }
+      .product-visual {
+        height: 220px;
+        background: radial-gradient(circle, #f4efe3 0%, #e7dfd0 100%);
+        display: grid;
+        place-items: center;
+      }
+      .mini-bottle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.35s ease;
+      }
+      .product-card:hover .mini-bottle { transform: translateY(-6px) scale(1.04); }
+      .mini-cap {
+        width: 34px;
+        height: 28px;
+        border-radius: 5px 5px 2px 2px;
+        background: var(--cap);
+        transition: background 0.3s ease;
+      }
+      .mini-body {
+        width: 84px;
+        height: 102px;
+        border-radius: 14px 14px 8px 8px;
+        background: var(--glass);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.16);
+        transition: background 0.3s ease;
+      }
+      .product-info { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+      .product-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: #9e7e24; font-weight: 600; }
+      .product-info h3 { margin: 0; font-size: 1.05rem; color: var(--emerald-deep); }
+      .ar-name { margin: 0; font-family: "Tajawal", sans-serif; color: var(--muted); font-size: 0.92rem; }
+      .swatches { display: flex; gap: 0.55rem; margin-top: 0.35rem; }
+      .swatch {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+        transition: transform 0.15s ease;
+      }
+      .swatch.active { border-color: var(--emerald); transform: scale(1.12); }
+      .variant-label { margin: 0; font-size: 0.78rem; color: var(--muted); }
+      .btn-card {
+        margin-top: auto;
+        text-align: center;
+        text-decoration: none;
+        background: var(--emerald);
+        color: #fff;
+        padding: 0.68rem 1rem;
+        border-radius: 12px;
+        font-size: 0.86rem;
+        font-weight: 600;
+      }
+
+      /* Emerald Feature Band */
+      .emerald-band {
+        background: var(--emerald-deep);
+        color: var(--ivory);
+      }
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .feature {
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+      }
+      .feature h3 { margin: 0 0 0.45rem; color: var(--gold-soft); }
+      .feature p { margin: 0; font-size: 0.92rem; color: rgba(250, 248, 243, 0.82); }
+
+      /* Reels */
+      .reels-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+      .reel-card {
+        aspect-ratio: 9 / 14;
+        border-radius: 22px;
+        background: linear-gradient(160deg, #064e3b, #032b20);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        display: grid;
+        place-items: center;
+        color: var(--gold-soft);
+        text-align: center;
+        padding: 1rem;
+      }
+      .reel-placeholder { display: flex; flex-direction: column; gap: 0.25rem; }
+
+      /* Footer */
+      .footer {
+        padding: 2.5rem 0;
+        border-top: 1px solid rgba(6, 78, 59, 0.1);
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.65s ease var(--delay, 0ms), transform 0.65s ease var(--delay, 0ms);
+      }
+      .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+      @keyframes floatGarzumi {
+        0%, 100% { transform: translateZ(45px) translateY(0px); }
+        50% { transform: translateZ(45px) translateY(-14px); }
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes sheen {
+        0%, 100% { left: -55%; }
+        50% { left: 130%; }
+      }
+
+      /* Tablet */
+      @media (max-width: 960px) {
+        .hero-grid { grid-template-columns: 1fr; text-align: center; }
+        .subtitle { margin-inline: auto; }
+        .hero-actions { justify-content: center; }
+        .product-grid, .features-grid, .reels-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* Phone */
+      @media (max-width: 600px) {
+        .nav-links a:not(.btn-nav) { display: none; }
+        .product-grid, .features-grid, .reels-grid { grid-template-columns: 1fr; }
+        .badge-top { left: 10px; }
+        .badge-bottom { right: 10px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bottle-assembly, .ring-1, .ring-2, .bottle-shine { animation: none; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+      }
+    </style>
+
+    <script>
+      // 1. Touch-sensitive + Mouse 3D tilt for Garzumi Hero Card
+      const card = document.getElementById("garzumi-bottle");
+      if (card) {
+        const applyTilt = (clientX: number, clientY: number) => {
+          const rect = card.getBoundingClientRect();
+          const x = (clientX - rect.left) / rect.width - 0.5;
+          const y = (clientY - rect.top) / rect.height - 0.5;
+          const rotateY = x * 22;
+          const rotateX = -y * 22;
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        };
+
+        const resetTilt = () => {
+          card.style.transform = "rotateX(0deg) rotateY(0deg)";
+        };
+
+        card.addEventListener("pointermove", (e) => applyTilt(e.clientX, e.clientY));
+        card.addEventListener("pointerleave", resetTilt);
+        card.addEventListener("pointercancel", resetTilt);
+      }
+
+      // 2. Smooth "walking" scroll parallax (desktop, tablet & phone)
+      const walkers = document.querySelectorAll<HTMLElement>(".scroll-walk");
+      let ticking = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const y = window.scrollY;
+              walkers.forEach((el) => {
+                const speed = parseFloat(el.dataset.speed || "0");
+                const offset = Math.min(Math.max(y * speed, -90), 90);
+                el.style.transform = `translate3d(0, ${offset}px, 0)`;
+              });
+              ticking = false;
+            });
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      // 3. Fade-in reveal on scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // 4. Interactive product colour switching + dynamic WhatsApp link
+      document.querySelectorAll<HTMLElement>(".product-card").forEach((productCard) => {
+        const preview = productCard.querySelector<HTMLElement>("[data-preview]");
+        const labelEl = productCard.querySelector<HTMLElement>("[data-variant-label]");
+        const waLink = productCard.querySelector<HTMLAnchorElement>("[data-wa-link]");
+        const title = productCard.querySelector("h3")?.textContent || "Bottle";
+        const swatches = productCard.querySelectorAll<HTMLButtonElement>(".swatch");
+
+        swatches.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            swatches.forEach((s) => s.classList.remove("active"));
+            btn.classList.add("active");
+
+            const glass = btn.dataset.glass || "";
+            const cap = btn.dataset.cap || "";
+            const label = btn.dataset.label || "";
+
+            if (preview) {
+              preview.style.setProperty("--glass", glass);
+              preview.style.setProperty("--cap", cap);
+            }
+            if (labelEl) labelEl.textContent = label;
+            if (waLink) {
+              const base = waLink.href.split("?")[0];
+              waLink.href = `${base}?text=${encodeURIComponent(
+                `Hello Garshat Atar, I want a quote for ${title} (${label}).`
+              )}`;
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
