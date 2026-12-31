@@ -1,0 +1,48 @@
+---
+import { garzumiCaps, garzumiPointing, garzumiThinking } from "../../assets";
+import Base from "../../layouts/Base.astro";
+const posts = [
+  { href:"/blog/how-to-start-a-perfume-brand/", img:garzumiPointing,
+    title:"How to Start a Perfume Brand in Saudi Arabia",
+    ar:"كيف تبدأ علامة عطر في السعودية",
+    desc:"Bottle, cap, filling, label, pricing and your first 100 customers — the complete step-by-step guide for new perfume brands in Riyadh, Jeddah and across Saudi Arabia.",
+    descAr:"الزجاجة والغطاء والتعبئة والملصق والتسعير وأول ١٠٠ عميل — الدليل الكامل خطوة بخطوة لعلامات العطر الجديدة في الرياض وجدة وكل السعودية." },
+  { href:"/blog/choose-perfume-bottle-size/", img:garzumiThinking,
+    title:"How to Choose Perfume Bottle Size: 30ml to 200ml",
+    ar:"كيف تختار حجم زجاجة العطر: من ٣٠ إلى ٢٠٠ مل",
+    desc:"30, 50, 80, 100 or 200ml? Which size fits travel, daily use, luxury gifting and wholesale price — with cost-per-ml thinking every brand owner should know.",
+    descAr:"٣٠ أم ٥٠ أم ٨٠ أم ١٠٠ أم ٢٠٠ مل؟ أي حجم يناسب السفر والاستخدام اليومي والهدايا الفاخرة وسعر الجملة — مع حساب تكلفة كل مل." },
+  { href:"/blog/caps-and-combos-guide/", img:garzumiCaps,
+    title:"Caps & Combos Guide: Wood, Thaj Round & Premium Caps",
+    ar:"دليل الأغطية والكومبو: خشب وثاج دائري وبريميوم",
+    desc:"How the cap changes the look, weight, feel and selling price of the same bottle — and when to buy ready bottle + cap combos instead of separate parts.",
+    descAr:"كيف يغيّر الغطاء شكل الزجاجة ووزنها وإحساسها وسعر بيعها — ومتى تشتري كومبو زجاجة وغطاء جاهز بدل القطع المنفصلة." },
+];
+---
+<Base title="Garzumi Blog | Perfume Bottle Guides EN + AR — مدونة غرزومي"
+  description="Perfume brand guides in English and Arabic: start a perfume brand, choose bottle size 30-200ml, caps and combos. أدلة علامات العطر بالعربية والإنجليزية من غرشة عطر لزجاج.">
+<main><section class="section"><div class="container">
+<p class="eyebrow">GARZUMI BLOG · <span class="ar">مدونة غرزومي</span></p>
+<h1 style="text-align:center">Learn Before You Buy<span class="ar" style="display:block;font-size:.6em;color:var(--muted)">تعلّم قبل أن تشتري</span></h1>
+<div class="posts">
+{posts.map(p=>(
+<article class="post reveal">
+<a href={p.href}><img src={p.img} alt={`Garzumi — ${p.title} — ${p.ar}`} loading="lazy" width="320" height="320" /></a>
+<div>
+<h2 style="text-align:left"><a href={p.href}>{p.title}</a><span class="ar">{p.ar}</span></h2>
+<p>{p.desc}</p>
+<p class="ar" dir="rtl" style="text-align:right">{p.descAr}</p>
+<a class="btn btn-emerald" href={p.href}>Read Article<span class="ar">اقرأ المقال</span></a>
+</div>
+</article>))}
+</div>
+</div></section></main>
+<style>
+.posts{display:grid;gap:1.6rem;margin-top:2.4rem}
+.post{display:grid;grid-template-columns:260px 1fr;gap:1.8rem;background:var(--card);border:1px solid rgba(11,79,58,.1);border-radius:26px;padding:1.4rem;align-items:center}
+.post img{width:100%;height:240px;object-fit:contain;background:radial-gradient(circle,#fff8e8,#f1e8d2);border-radius:20px}
+.post h2{font-size:1.45rem}.post h2 a{color:var(--ink);text-decoration:none}
+.post h2 .ar{display:block;font-size:.78em}
+@media(max-width:700px){.post{grid-template-columns:1fr}}
+</style>
+</Base>

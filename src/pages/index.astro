@@ -1,808 +1,211 @@
 ---
-// src/pages/index.astro
-const siteTitle = "Garshat Atar | غرشة عطر للزجاج — Wholesale Perfume Bottles & Packaging in Riyadh";
-const whatsappNumber = "966554343042"; // Replace with your actual WhatsApp number
-
-const products = [
-  {
-    id: "royal-100",
-    name: "Royal Cylinder 100ml",
-    nameAr: "رويال سلندر ١٠٠ مل",
-    moq: "MOQ: 500 pcs",
-    neck: "15mm Crimp",
-    variants: [
-      { label: "Emerald", hex: "#064e3b", cap: "#d4af37", glass: "linear-gradient(145deg, #0b6e52, #032b20)" },
-      { label: "Matte Black", hex: "#1c1917", cap: "#c5a059", glass: "linear-gradient(145deg, #2c2825, #0f0e0d)" },
-      { label: "Crystal Clear", hex: "#e7e5e4", cap: "#d4af37", glass: "linear-gradient(145deg, rgba(255,255,255,0.9), rgba(220,216,208,0.6))" },
-    ],
-  },
-  {
-    id: "oud-square-50",
-    name: "Oud Reserve Square 50ml",
-    nameAr: "عود ريزيرف مربع ٥٠ مل",
-    moq: "MOQ: 300 pcs",
-    neck: "18mm Screw",
-    variants: [
-      { label: "Gold Frost", hex: "#d4af37", cap: "#1c1917", glass: "linear-gradient(145deg, #e7c96a, #9e7e24)" },
-      { label: "Emerald", hex: "#064e3b", cap: "#d4af37", glass: "linear-gradient(145deg, #0b6e52, #032b20)" },
-      { label: "Smoke Grey", hex: "#57534e", cap: "#d4af37", glass: "linear-gradient(145deg, #78716c, #292524)" },
-    ],
-  },
-  {
-    id: "crown-cap-pack",
-    name: "Weighted Zamac Caps & Pumps",
-    nameAr: "أغطية زاماك فاخرة وبخاخات",
-    moq: "MOQ: 1,000 pcs",
-    neck: "15mm / 18mm",
-    variants: [
-      { label: "Brushed Gold", hex: "#d4af37", cap: "#b59226", glass: "linear-gradient(145deg, #ebd07a, #b59226)" },
-      { label: "Matte Black", hex: "#1c1917", cap: "#44403c", glass: "linear-gradient(145deg, #3a3532, #12100f)" },
-      { label: "Deep Emerald", hex: "#064e3b", cap: "#d4af37", glass: "linear-gradient(145deg, #0c6f53, #03291f)" },
-    ],
-  },
+import { garzumi100, garzumi200, garzumi30, garzumi80, garzumiCaps, garzumiCombos, garzumiHappy, garzumiMaster, garzumiPointing, garzumiPresenting, garzumiThinking } from "../assets";
+import Base from "../layouts/Base.astro";
+const wa = (t) => "https://wa.me/966554343042?text=" + encodeURIComponent(t);
+const sizes = [
+  { size:"30ml", ar:"٣٠ مل", img:garzumi30, label:"Travel", labelAr:"للسفر", h:120,
+    colours:[["Emerald","زمردي","#0B4F3A"],["Matte Black","أسود مطفي","#10201A"],["Crystal Clear","شفاف","#e7e5e4"],["Gold Frost","ذهبي","#D4AF37"]] },
+  { size:"50ml", ar:"٥٠ مل", img:garzumiPresenting, label:"Daily Use", labelAr:"استخدام يومي", h:145,
+    colours:[["Emerald","زمردي","#0B4F3A"],["Frost","فروست","#dfe8e2"],["Trans Red","أحمر","#a31621"],["Crystal Clear","شفاف","#e7e5e4"]] },
+  { size:"80ml", ar:"٨٠ مل", img:garzumi80, label:"Premium", labelAr:"بريميوم", h:165,
+    colours:[["Emerald","زمردي","#0B4F3A"],["Matte Black","أسود مطفي","#10201A"],["Gold Frost","ذهبي","#D4AF37"],["Smoke Grey","رمادي","#57534e"]] },
+  { size:"100ml", ar:"١٠٠ مل", img:garzumi100, label:"Most Popular", labelAr:"الأكثر طلباً", h:185,
+    colours:[["Emerald","زمردي","#0B4F3A"],["Trans Green","أخضر","#1d7a5f"],["Matte Black","أسود مطفي","#10201A"],["Crystal Clear","شفاف","#e7e5e4"]] },
+  { size:"200ml", ar:"٢٠٠ مل", img:garzumi200, label:"Luxury", labelAr:"فاخر", h:210,
+    colours:[["Emerald","زمردي","#0B4F3A"],["Gold Frost","ذهبي","#D4AF37"],["Matte Black","أسود مطفي","#10201A"],["Frost","فروست","#dfe8e2"]] },
+];
+const steps = [
+  ["1","Choose Size","اختر الحجم",garzumiPointing],
+  ["2","Choose Colour","اختر اللون",garzumiThinking],
+  ["3","Choose Cap","اختر الغطاء",garzumiCaps],
+  ["4","WhatsApp Quote","اطلب السعر واتساب",garzumiHappy],
+];
+const posts = [
+  { href:"/blog/how-to-start-a-perfume-brand/", img:garzumiPointing,
+    title:"How to Start a Perfume Brand", ar:"كيف تبدأ علامة عطر" },
+  { href:"/blog/choose-perfume-bottle-size/", img:garzumiThinking,
+    title:"Choose Bottle Size 30–200ml", ar:"اختر حجم الزجاجة ٣٠–٢٠٠ مل" },
+  { href:"/blog/caps-and-combos-guide/", img:garzumiCaps,
+    title:"Caps & Combos Guide", ar:"دليل الأغطية والكومبو" },
+];
+const socials = [
+  ["Instagram Catalogue","كتالوج إنستغرام","https://instagram.com/garshatco"],
+  ["Facebook","فيسبوك","https://facebook.com/Garshatco"],
+  ["Threads","ثريدز","https://threads.net/@garshatco"],
+  ["TikTok","تيك توك","https://tiktok.com/@garshatco"],
+  ["Snapchat","سناب شات","https://snapchat.com/add/garhatatar"],
 ];
 ---
+<Base title="Garshat Atar for Bottles | Wholesale Empty Perfume Bottles Riyadh — غرشة عطر لزجاج"
+  description="Wholesale empty perfume bottles 30ml–200ml, caps and combos in Riyadh & Jeddah. Your Brand. Our Bottles. زجاجات عطر فارغة بالجملة، أغطية وكومبو في الرياض وجدة. WhatsApp quote.">
+<main>
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>{siteTitle}</title>
-    <meta
-      name="description"
-      content="Wholesale perfume bottles, caps, pumps, and packaging accessories in Riyadh, Saudi Arabia. Direct sourcing for perfume companies, shops, and online brands."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+<!-- HERO: image first, minimal words -->
+<section class="hero"><div class="container hero-grid">
+<div class="reveal">
+<p class="eyebrow">RIYADH &amp; JEDDAH · <span class="ar">الرياض وجدة</span> · WHOLESALE &amp; RETAIL · <span class="ar">جملة وتجزئة</span></p>
+<h1>Your Brand. Our Bottles. ⭐<br /><span class="gold ar">علامتك… زجاجاتنا</span></h1>
+<p class="hero-line">Empty Perfume Bottles <strong>30–200ml</strong> · Caps · Combos<br />
+<span class="ar">زجاجات عطر فارغة ٣٠–٢٠٠ مل · أغطية · كومبو</span></p>
+<div class="hero-btns">
+<a class="btn btn-emerald" href={wa("Hello Garshat, I want a quote for perfume bottles. Size: ___ Colour: ___ Cap: ___ Quantity: ___")} target="_blank" rel="noopener">WhatsApp Quote<span class="ar">اطلب السعر واتساب</span></a>
+<a class="btn btn-ghost" href="#catalogue">See Sizes<span class="ar">شاهد الأحجام</span></a>
+</div>
+</div>
+<div class="garzumi-stage reveal" id="garzumiStage" role="button" tabindex="0" aria-label="Garzumi animated character, tap to play — غرزومي، اضغط للعب">
+<img id="garzumiVideo" class="garzumi-animated" src={garzumiMaster} alt="Garzumi animated character — غرزومي" width="420" height="420" />
+<img id="garzumiPose" src={garzumiHappy} alt="Garzumi happy — غرزومي سعيد" hidden width="420" height="420" />
+<span class="badge badge1">Garzumi · <span class="ar">غرزومي</span></span>
+<span class="badge badge2">Tap Me · <span class="ar">اضغط عليّ</span></span>
+</div>
+</div></section>
 
-  <body>
-    <!-- Navbar -->
-    <header class="nav" id="navbar">
-      <div class="container nav-inner">
-        <a href="#top" class="brand">
-          <span class="brand-en">GARSHAT ATAR</span>
-          <span class="brand-ar">غرشة عطر للزجاج</span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#catalog">Catalog</a>
-          <a href="#why-us">Wholesale</a>
-          <a href="#reels">Reels</a>
-          <a
-            class="btn-nav"
-            href={`https://wa.me/${whatsappNumber}?text=Hello%20Garshat%20Atar,%20I%20would%20like%20a%20wholesale%20quote.`}
-            target="_blank"
-            rel="noopener"
-          >
-            WhatsApp Quote
-          </a>
-        </nav>
-      </div>
-    </header>
+<!-- SIZE COMPARISON: understand from image -->
+<section class="section" style="padding-top:1rem"><div class="container reveal">
+<h2>All Sizes<span class="ar">كل الأحجام</span></h2>
+<div class="size-strip" role="img" aria-label="Bottle size comparison 30ml slim to 200ml fat — مقارنة الأحجام من ٣٠ مل النحيف إلى ٢٠٠ مل العريض">
+{sizes.map(p=>(
+<figure>
+<img src={p.img} alt={`Garzumi ${p.size} bottle — غرزومي زجاجة ${p.ar}`} loading="lazy" style={`height:${p.h}px`} />
+<figcaption><strong>{p.size}</strong><span class="ar">{p.ar}</span></figcaption>
+</figure>))}
+</div></div></section>
 
-    <main id="top">
-      <!-- HERO: Garzumi Animation + Touch Sensitive + Scroll Walk -->
-      <section class="hero" id="hero-stage">
-        <div class="hero-glow"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy scroll-walk" data-speed="0.12">
-            <p class="eyebrow">RIYADH WHOLESALE PACKAGING</p>
-            <h1>
-              Luxury Perfume Bottles,
-              <span class="gold-text">Caps &amp; Accessories</span>
-            </h1>
-            <p class="subtitle">
-              Supplying perfume companies, retail shops, and online fragrance brands across Saudi Arabia.
-              <strong>Bottles &amp; packaging only — never perfume.</strong>
-            </p>
-            <div class="hero-actions">
-              <a href="#catalog" class="btn-primary">Explore Bottles</a>
-              <a
-                href={`https://wa.me/${whatsappNumber}?text=Hi%20Garshat%20Atar,%20please%20share%20your%20wholesale%20catalog.`}
-                target="_blank"
-                rel="noopener"
-                class="btn-ghost"
-              >
-                Request Price List
-              </a>
-            </div>
-            <p class="touch-hint">Tip: Move cursor or swipe the bottle to inspect</p>
-          </div>
+<!-- CATALOGUE -->
+<section class="section" id="catalogue" style="padding-top:1rem"><div class="container">
+<h2 class="reveal">Catalogue<span class="ar">الكتالوج — اختر الحجم واللون</span></h2>
+<div class="grid" style="margin-top:2rem">
+{sizes.map((p)=>(
+<article class="card reveal" data-size={p.size}>
+<div class="visual" data-visual>
+<img src={p.img} alt={`Garzumi showing ${p.size} empty perfume bottle — غرزومي يعرض زجاجة ${p.ar}`} loading="lazy" width="300" height="300" />
+<span class="size-chip">{p.size} · <span class="ar">{p.ar}</span></span>
+</div>
+<div class="info">
+<h3>{p.label}<span class="ar">{p.labelAr}</span></h3>
+<div class="swatches">{p.colours.map(([label,ar,hex],j)=>(
+<button type="button" class={`swatch ${j===0?"active":""}`} style={`background:${hex}`} title={`${label} · ${ar}`} aria-label={`${label} ${ar}`} data-label={label} data-ar={ar} data-hex={hex}></button>))}</div>
+<p class="variant" data-variant>{p.colours[0][0]} · <span class="ar">{p.colours[0][1]}</span></p>
+<a class="btn btn-emerald" data-wa href={wa(`Hello Garshat, I want a quote for ${p.size} bottles (${p.colours[0][0]}). Cap: ___ Quantity: ___`)} target="_blank" rel="noopener">Ask Price<span class="ar">اطلب السعر</span></a>
+</div></article>))}
 
-          <!-- Interactive 3D / Garzumi Stage -->
-          <div class="garzumi-wrap scroll-walk" data-speed="-0.15">
-            <div class="garzumi-card" id="garzumi-bottle" tabindex="0" aria-label="Interactive perfume bottle display">
-              <div class="halo-ring ring-1"></div>
-              <div class="halo-ring ring-2"></div>
+<article class="card reveal" id="caps-combos">
+<div class="visual"><img src={garzumiCaps} alt="Garzumi with perfume bottle caps — غرزومي مع أغطية الزجاجات" loading="lazy" width="300" height="300" />
+<span class="size-chip">Caps · <span class="ar">أغطية</span></span></div>
+<div class="info"><h3>Wood · Thaj · Premium<span class="ar">خشب · ثاج · بريميوم</span></h3>
+<a class="btn btn-gold" href={wa("Hello Garshat, I want a quote for caps. Type: wood / thaj / premium ___ Quantity: ___")} target="_blank" rel="noopener">Ask Price<span class="ar">اطلب السعر</span></a>
+<a class="btn btn-ghost" href="/blog/caps-and-combos-guide/">Cap Guide<span class="ar">دليل الأغطية</span></a>
+</div></article>
 
-              <div class="bottle-assembly">
-                <div class="bottle-cap"></div>
-                <div class="bottle-collar"></div>
-                <div class="bottle-body">
-                  <div class="bottle-shine"></div>
-                  <div class="bottle-label">
-                    <span>GARSHAT</span>
-                    <small>100 ML</small>
-                  </div>
-                </div>
-                <div class="bottle-shadow"></div>
-              </div>
+<article class="card reveal">
+<div class="visual"><img src={garzumiCombos} alt="Garzumi with bottle and cap combos — غرزومي مع كومبو زجاجة وغطاء" loading="lazy" width="300" height="300" />
+<span class="size-chip">Combos · <span class="ar">كومبو</span></span></div>
+<div class="info"><h3>Bottle + Cap<span class="ar">زجاجة + غطاء جاهز</span></h3>
+<a class="btn btn-gold" href={wa("Hello Garshat, I want a quote for bottle + cap combos. Size: ___ Quantity: ___")} target="_blank" rel="noopener">Ask Price<span class="ar">اطلب السعر</span></a>
+<a class="btn btn-ghost" href="https://instagram.com/garshatco" target="_blank" rel="noopener">Instagram Catalogue<span class="ar">كتالوج إنستغرام</span></a>
+</div></article>
+</div></div></section>
 
-              <div class="floating-badge badge-top">Direct Import</div>
-              <div class="floating-badge badge-bottom">MOQ Friendly</div>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- HOW TO ORDER: 4 images -->
+<section class="section band"><div class="container">
+<h2 class="reveal" style="color:var(--ivory)">How to Order<span class="ar" style="color:#e9d9a8">طريقة الطلب</span></h2>
+<div class="steps">
+{steps.map(([n,en,ar,img])=>(
+<figure class="step reveal">
+<span class="step-num">{n}</span>
+<img src={img} alt={`${en} — ${ar}`} loading="lazy" width="180" height="180" />
+<figcaption><strong>{en}</strong><span class="ar">{ar}</span></figcaption>
+</figure>))}
+</div>
+<p style="text-align:center;margin-top:2rem">
+<a class="btn btn-gold" href={wa("Hello Garshat, I want a quote. Size: ___ Colour: ___ Cap: ___ Quantity: ___")} target="_blank" rel="noopener">Start on WhatsApp<span class="ar">ابدأ عبر واتساب</span></a></p>
+</div></section>
 
-      <!-- CATALOG: Interactive Colour Switching -->
-      <section class="section" id="catalog">
-        <div class="container">
-          <div class="section-head reveal">
-            <p class="eyebrow">PACKAGING COLLECTION</p>
-            <h2>Tap to Switch Finish &amp; Colour</h2>
-            <p class="muted">Compare emerald, matte black, gold, and clear glass options before ordering bulk stock.</p>
-          </div>
+<!-- BLOG: image + title only -->
+<section class="section" id="blog"><div class="container">
+<h2 class="reveal">Garzumi Blog<span class="ar">مدونة غرزومي — تعلّم قبل الشراء</span></h2>
+<div class="grid" style="margin-top:2rem">
+{posts.map(p=>(
+<article class="card reveal">
+<a href={p.href} class="visual" aria-label={`${p.title} — ${p.ar}`}>
+<img src={p.img} alt={`Garzumi — ${p.title} — ${p.ar}`} loading="lazy" width="300" height="300" /></a>
+<div class="info"><h3>{p.title}<span class="ar">{p.ar}</span></h3>
+<a class="btn btn-emerald" href={p.href}>Read<span class="ar">اقرأ</span></a></div>
+</article>))}
+</div>
+<p style="text-align:center;margin-top:1.6rem"><a class="btn btn-ghost" href="/blog/">All Articles<span class="ar">كل المقالات</span></a></p>
+</div></section>
 
-          <div class="product-grid">
-            {products.map((p, idx) => (
-              <article class="product-card reveal" data-product={p.id} style={`--delay: ${idx * 90}ms`}>
-                <div class="product-visual">
-                  <div
-                    class="mini-bottle"
-                    data-preview
-                    style={`--glass: ${p.variants[0].glass}; --cap: ${p.variants[0].cap};`}
-                  >
-                    <div class="mini-cap"></div>
-                    <div class="mini-body"></div>
-                  </div>
-                </div>
+<!-- SOCIAL -->
+<section class="section" id="follow" style="padding-top:0"><div class="container follow reveal">
+<img src={garzumiPresenting} alt="Garzumi presenting the catalogue — غرزومي يعرض الكتالوج" loading="lazy" width="170" height="170" />
+<div>
+<h2 style="text-align:left">Full Catalogue<span class="ar">الكتالوج الكامل بالصور والفيديو</span></h2>
+<div class="socials" style="margin-top:1.1rem">
+{socials.map(([n,ar,u])=><a href={u} target="_blank" rel="noopener">{n}<span class="ar">{ar}</span></a>)}
+</div></div></div></section>
 
-                <div class="product-info">
-                  <div class="product-meta">
-                    <span>{p.moq}</span>
-                    <span>{p.neck}</span>
-                  </div>
-                  <h3>{p.name}</h3>
-                  <p class="ar-name">{p.nameAr}</p>
-
-                  <div class="swatches" role="group" aria-label={`Colour options for ${p.name}`}>
-                    {p.variants.map((v, vIdx) => (
-                      <button
-                        type="button"
-                        class={`swatch ${vIdx === 0 ? "active" : ""}`}
-                        style={`background: ${v.hex};`}
-                        title={v.label}
-                        aria-label={v.label}
-                        data-glass={v.glass}
-                        data-cap={v.cap}
-                        data-label={v.label}
-                      />
-                    ))}
-                  </div>
-                  <p class="variant-label" data-variant-label>{p.variants[0].label}</p>
-
-                  <a
-                    class="btn-card"
-                    data-wa-link
-                    href={`https://wa.me/${whatsappNumber}?text=Hello%20Garshat%20Atar,%20I%20want%20a%20quote%20for%20${encodeURIComponent(p.name)}%20(${encodeURIComponent(p.variants[0].label)}).`}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    Ask Wholesale Price
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <!-- WHOLESALE STRIP -->
-      <section class="section emerald-band" id="why-us">
-        <div class="container features-grid">
-          <div class="feature reveal">
-            <h3>Built for Brands</h3>
-            <p>Consistent glass clarity, heavy bases, and tight-seal crimp/screw pumps for professional filling.</p>
-          </div>
-          <div class="feature reveal" style="--delay: 80ms">
-            <h3>Riyadh Supply</h3>
-            <p>Direct sourcing from China with wholesale quantities tailored for startups and established houses.</p>
-          </div>
-          <div class="feature reveal" style="--delay: 160ms">
-            <h3>Complete Packaging</h3>
-            <p>Pair your bottles with matching Zamac caps, atomizers, collars, and box-ready accessories.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- REELS / VIDEO SHOWCASE -->
-      <section class="section" id="reels">
-        <div class="container">
-          <div class="section-head reveal">
-            <p class="eyebrow">IN MOTION</p>
-            <h2>Latest Bottle &amp; Cap Reels</h2>
-            <p class="muted">Drop your compressed MP4 reels here with <code>preload="none"</code> to keep loading ultra-fast.</p>
-          </div>
-          <div class="reels-grid">
-            <div class="reel-card reveal">
-              <div class="reel-placeholder">
-                <span>9:16 Reel Slot</span>
-                <small>Heavy Base 100ml</small>
-              </div>
-            </div>
-            <div class="reel-card reveal" style="--delay: 80ms">
-              <div class="reel-placeholder">
-                <span>9:16 Reel Slot</span>
-                <small>Gold Zamac Cap</small>
-              </div>
-            </div>
-            <div class="reel-card reveal" style="--delay: 160ms">
-              <div class="reel-placeholder">
-                <span>9:16 Reel Slot</span>
-                <small>Oud Packaging Line</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <div>
-          <strong>GARSHAT ATAR — غرشة عطر للزجاج</strong>
-          <p class="muted">Wholesale Perfume Bottles, Caps &amp; Accessories · Riyadh, Saudi Arabia</p>
-        </div>
-        <a
-          class="btn-primary"
-          href={`https://wa.me/${whatsappNumber}?text=Hello%20Garshat%20Atar,%20let's%20discuss%20a%20wholesale%20order.`}
-          target="_blank"
-          rel="noopener"
-        >
-          Chat on WhatsApp
-        </a>
-      </div>
-    </footer>
-
-    <style>
-      :root {
-        --emerald: #064e3b;
-        --emerald-deep: #032b20;
-        --gold: #d4af37;
-        --gold-soft: #e6c96c;
-        --ivory: #faf8f3;
-        --ink: #1c1917;
-        --muted: #57534e;
-        --card: #ffffff;
-        --radius: 20px;
-      }
-
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        font-family: "Poppins", "Tajawal", system-ui, sans-serif;
-        background: var(--ivory);
-        color: var(--ink);
-        overflow-x: hidden;
-        line-height: 1.6;
-      }
-
-      .container {
-        width: min(1160px, 92%);
-        margin: 0 auto;
-      }
-
-      /* Navbar */
-      .nav {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: rgba(250, 248, 243, 0.88);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(6, 78, 59, 0.08);
-      }
-      .nav-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.9rem 0;
-        gap: 1rem;
-      }
-      .brand {
-        text-decoration: none;
-        display: flex;
-        flex-direction: column;
-        line-height: 1.1;
-      }
-      .brand-en {
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        color: var(--emerald);
-        font-size: 0.95rem;
-      }
-      .brand-ar {
-        font-family: "Tajawal", sans-serif;
-        font-size: 0.82rem;
-        color: #9e7e24;
-        font-weight: 600;
-      }
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-      }
-      .nav-links a {
-        text-decoration: none;
-        color: var(--ink);
-        font-size: 0.9rem;
-        font-weight: 500;
-      }
-      .btn-nav {
-        background: var(--emerald);
-        color: #fff !important;
-        padding: 0.55rem 1rem;
-        border-radius: 999px;
-        transition: transform 0.2s ease, background 0.2s ease;
-      }
-      .btn-nav:hover { background: var(--emerald-deep); transform: translateY(-1px); }
-
-      /* Hero */
-      .hero {
-        position: relative;
-        min-height: calc(100svh - 68px);
-        display: grid;
-        align-items: center;
-        padding: 2.5rem 0 4rem;
-        background:
-          radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.16), transparent 45%),
-          radial-gradient(circle at 15% 80%, rgba(6, 78, 59, 0.12), transparent 45%),
-          var(--ivory);
-        overflow: hidden;
-      }
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 2.5rem;
-        align-items: center;
-      }
-      .eyebrow {
-        letter-spacing: 0.2em;
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: var(--emerald);
-        margin: 0 0 0.75rem;
-      }
-      h1 {
-        font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-        line-height: 1.1;
-        margin: 0 0 1rem;
-        color: var(--emerald-deep);
-      }
-      .gold-text { color: #b58d1e; display: block; }
-      .subtitle {
-        font-size: 1rem;
-        color: var(--muted);
-        max-width: 48ch;
-        margin: 0 0 1.75rem;
-      }
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-      }
-      .btn-primary, .btn-ghost {
-        text-decoration: none;
-        padding: 0.85rem 1.45rem;
-        border-radius: 999px;
-        font-weight: 600;
-        font-size: 0.92rem;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-      .btn-primary {
-        background: var(--emerald);
-        color: #fff;
-        box-shadow: 0 10px 24px rgba(6, 78, 59, 0.22);
-      }
-      .btn-primary:hover { transform: translateY(-2px); }
-      .btn-ghost {
-        border: 1.5px solid var(--emerald);
-        color: var(--emerald);
-      }
-      .touch-hint {
-        margin-top: 1.25rem;
-        font-size: 0.78rem;
-        color: #78716c;
-      }
-
-      /* Garzumi Interactive Stage */
-      .garzumi-wrap {
-        display: grid;
-        place-items: center;
-        perspective: 1200px;
-      }
-      .garzumi-card {
-        position: relative;
-        width: min(360px, 84vw);
-        aspect-ratio: 4 / 5;
-        border-radius: 32px;
-        background: linear-gradient(155deg, #064e3b 0%, #032b20 100%);
-        border: 1px solid rgba(212, 175, 55, 0.35);
-        box-shadow: 0 30px 60px rgba(3, 43, 32, 0.28);
-        display: grid;
-        place-items: center;
-        transform-style: preserve-3d;
-        transition: transform 0.12s ease-out;
-        touch-action: none;
-        cursor: grab;
-        user-select: none;
-      }
-      .garzumi-card:active { cursor: grabbing; }
-      .halo-ring {
-        position: absolute;
-        border-radius: 50%;
-        border: 1px solid rgba(212, 175, 55, 0.28);
-        pointer-events: none;
-      }
-      .ring-1 { width: 72%; aspect-ratio: 1; animation: spinSlow 24s linear infinite; }
-      .ring-2 { width: 90%; aspect-ratio: 1; border-style: dashed; animation: spinSlow 36s linear infinite reverse; }
-
-      .bottle-assembly {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        transform: translateZ(45px);
-        animation: floatGarzumi 4.5s ease-in-out infinite;
-      }
-      .bottle-cap {
-        width: 58px;
-        height: 48px;
-        border-radius: 8px 8px 4px 4px;
-        background: linear-gradient(135deg, #f3dc89, #b58d1e 60%, #7a5d0c);
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-      }
-      .bottle-collar {
-        width: 34px;
-        height: 14px;
-        background: linear-gradient(90deg, #d4af37, #f5e29e, #a17d18);
-      }
-      .bottle-body {
-        position: relative;
-        width: 148px;
-        height: 178px;
-        border-radius: 22px 22px 14px 14px;
-        background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(6, 78, 59, 0.55) 45%, rgba(2, 26, 20, 0.92));
-        border: 1.5px solid rgba(212, 175, 55, 0.5);
-        backdrop-filter: blur(6px);
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        box-shadow: inset 0 0 28px rgba(212, 175, 55, 0.16), 0 18px 36px rgba(0, 0, 0, 0.45);
-      }
-      .bottle-shine {
-        position: absolute;
-        inset: -20% auto -20% -35%;
-        width: 45%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-        transform: skewX(-18deg);
-        animation: sheen 5s ease-in-out infinite;
-      }
-      .bottle-label {
-        width: 72%;
-        padding: 0.7rem 0.4rem;
-        border: 1px solid rgba(212, 175, 55, 0.65);
-        background: rgba(250, 248, 243, 0.95);
-        text-align: center;
-        border-radius: 6px;
-        color: var(--emerald-deep);
-        display: flex;
-        flex-direction: column;
-        gap: 0.15rem;
-      }
-      .bottle-label span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; }
-      .bottle-label small { font-size: 0.6rem; color: #9e7e24; letter-spacing: 0.12em; }
-      .bottle-shadow {
-        width: 120px;
-        height: 16px;
-        margin-top: 14px;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.42);
-        filter: blur(8px);
-      }
-
-      .floating-badge {
-        position: absolute;
-        background: rgba(250, 248, 243, 0.95);
-        color: var(--emerald-deep);
-        font-size: 0.72rem;
-        font-weight: 600;
-        padding: 0.45rem 0.85rem;
-        border-radius: 999px;
-        border: 1px solid rgba(212, 175, 55, 0.45);
-        box-shadow: 0 10px 24px rgba(0,0,0,0.2);
-        transform: translateZ(70px);
-      }
-      .badge-top { top: 20px; left: -12px; }
-      .badge-bottom { bottom: 24px; right: -12px; }
-
-      /* Sections */
-      .section { padding: 4.5rem 0; }
-      .section-head {
-        text-align: center;
-        max-width: 60ch;
-        margin: 0 auto 2.5rem;
-      }
-      .section-head h2 {
-        margin: 0 0 0.5rem;
-        font-size: clamp(1.6rem, 3vw, 2.3rem);
-        color: var(--emerald-deep);
-      }
-      .muted { color: var(--muted); }
-
-      /* Product Grid */
-      .product-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-      }
-      .product-card {
-        background: var(--card);
-        border-radius: var(--radius);
-        overflow: hidden;
-        border: 1px solid rgba(6, 78, 59, 0.08);
-        box-shadow: 0 14px 32px rgba(28, 25, 23, 0.05);
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.25s ease;
-      }
-      .product-card:hover { transform: translateY(-4px); }
-      .product-visual {
-        height: 220px;
-        background: radial-gradient(circle, #f4efe3 0%, #e7dfd0 100%);
-        display: grid;
-        place-items: center;
-      }
-      .mini-bottle {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        transition: transform 0.35s ease;
-      }
-      .product-card:hover .mini-bottle { transform: translateY(-6px) scale(1.04); }
-      .mini-cap {
-        width: 34px;
-        height: 28px;
-        border-radius: 5px 5px 2px 2px;
-        background: var(--cap);
-        transition: background 0.3s ease;
-      }
-      .mini-body {
-        width: 84px;
-        height: 102px;
-        border-radius: 14px 14px 8px 8px;
-        background: var(--glass);
-        border: 1px solid rgba(212, 175, 55, 0.35);
-        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.16);
-        transition: background 0.3s ease;
-      }
-      .product-info { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
-      .product-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: #9e7e24; font-weight: 600; }
-      .product-info h3 { margin: 0; font-size: 1.05rem; color: var(--emerald-deep); }
-      .ar-name { margin: 0; font-family: "Tajawal", sans-serif; color: var(--muted); font-size: 0.92rem; }
-      .swatches { display: flex; gap: 0.55rem; margin-top: 0.35rem; }
-      .swatch {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        border: 2px solid transparent;
-        cursor: pointer;
-        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
-        transition: transform 0.15s ease;
-      }
-      .swatch.active { border-color: var(--emerald); transform: scale(1.12); }
-      .variant-label { margin: 0; font-size: 0.78rem; color: var(--muted); }
-      .btn-card {
-        margin-top: auto;
-        text-align: center;
-        text-decoration: none;
-        background: var(--emerald);
-        color: #fff;
-        padding: 0.68rem 1rem;
-        border-radius: 12px;
-        font-size: 0.86rem;
-        font-weight: 600;
-      }
-
-      /* Emerald Feature Band */
-      .emerald-band {
-        background: var(--emerald-deep);
-        color: var(--ivory);
-      }
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-      }
-      .feature {
-        padding: 1.5rem;
-        border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(212, 175, 55, 0.2);
-      }
-      .feature h3 { margin: 0 0 0.45rem; color: var(--gold-soft); }
-      .feature p { margin: 0; font-size: 0.92rem; color: rgba(250, 248, 243, 0.82); }
-
-      /* Reels */
-      .reels-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
-      }
-      .reel-card {
-        aspect-ratio: 9 / 14;
-        border-radius: 22px;
-        background: linear-gradient(160deg, #064e3b, #032b20);
-        border: 1px solid rgba(212, 175, 55, 0.3);
-        display: grid;
-        place-items: center;
-        color: var(--gold-soft);
-        text-align: center;
-        padding: 1rem;
-      }
-      .reel-placeholder { display: flex; flex-direction: column; gap: 0.25rem; }
-
-      /* Footer */
-      .footer {
-        padding: 2.5rem 0;
-        border-top: 1px solid rgba(6, 78, 59, 0.1);
-      }
-      .footer-inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      /* Scroll Reveal */
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.65s ease var(--delay, 0ms), transform 0.65s ease var(--delay, 0ms);
-      }
-      .reveal.in-view { opacity: 1; transform: translateY(0); }
-
-      @keyframes floatGarzumi {
-        0%, 100% { transform: translateZ(45px) translateY(0px); }
-        50% { transform: translateZ(45px) translateY(-14px); }
-      }
-      @keyframes spinSlow {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-      }
-      @keyframes sheen {
-        0%, 100% { left: -55%; }
-        50% { left: 130%; }
-      }
-
-      /* Tablet */
-      @media (max-width: 960px) {
-        .hero-grid { grid-template-columns: 1fr; text-align: center; }
-        .subtitle { margin-inline: auto; }
-        .hero-actions { justify-content: center; }
-        .product-grid, .features-grid, .reels-grid { grid-template-columns: repeat(2, 1fr); }
-      }
-
-      /* Phone */
-      @media (max-width: 600px) {
-        .nav-links a:not(.btn-nav) { display: none; }
-        .product-grid, .features-grid, .reels-grid { grid-template-columns: 1fr; }
-        .badge-top { left: 10px; }
-        .badge-bottom { right: 10px; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .bottle-assembly, .ring-1, .ring-2, .bottle-shine { animation: none; }
-        .reveal { opacity: 1; transform: none; transition: none; }
-      }
-    </style>
-
-    <script>
-      // 1. Touch-sensitive + Mouse 3D tilt for Garzumi Hero Card
-      const card = document.getElementById("garzumi-bottle");
-      if (card) {
-        const applyTilt = (clientX: number, clientY: number) => {
-          const rect = card.getBoundingClientRect();
-          const x = (clientX - rect.left) / rect.width - 0.5;
-          const y = (clientY - rect.top) / rect.height - 0.5;
-          const rotateY = x * 22;
-          const rotateX = -y * 22;
-          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        };
-
-        const resetTilt = () => {
-          card.style.transform = "rotateX(0deg) rotateY(0deg)";
-        };
-
-        card.addEventListener("pointermove", (e) => applyTilt(e.clientX, e.clientY));
-        card.addEventListener("pointerleave", resetTilt);
-        card.addEventListener("pointercancel", resetTilt);
-      }
-
-      // 2. Smooth "walking" scroll parallax (desktop, tablet & phone)
-      const walkers = document.querySelectorAll<HTMLElement>(".scroll-walk");
-      let ticking = false;
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!ticking) {
-            window.requestAnimationFrame(() => {
-              const y = window.scrollY;
-              walkers.forEach((el) => {
-                const speed = parseFloat(el.dataset.speed || "0");
-                const offset = Math.min(Math.max(y * speed, -90), 90);
-                el.style.transform = `translate3d(0, ${offset}px, 0)`;
-              });
-              ticking = false;
-            });
-            ticking = true;
-          }
-        },
-        { passive: true }
-      );
-
-      // 3. Fade-in reveal on scroll
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.14 }
-      );
-      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-      // 4. Interactive product colour switching + dynamic WhatsApp link
-      document.querySelectorAll<HTMLElement>(".product-card").forEach((productCard) => {
-        const preview = productCard.querySelector<HTMLElement>("[data-preview]");
-        const labelEl = productCard.querySelector<HTMLElement>("[data-variant-label]");
-        const waLink = productCard.querySelector<HTMLAnchorElement>("[data-wa-link]");
-        const title = productCard.querySelector("h3")?.textContent || "Bottle";
-        const swatches = productCard.querySelectorAll<HTMLButtonElement>(".swatch");
-
-        swatches.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            swatches.forEach((s) => s.classList.remove("active"));
-            btn.classList.add("active");
-
-            const glass = btn.dataset.glass || "";
-            const cap = btn.dataset.cap || "";
-            const label = btn.dataset.label || "";
-
-            if (preview) {
-              preview.style.setProperty("--glass", glass);
-              preview.style.setProperty("--cap", cap);
-            }
-            if (labelEl) labelEl.textContent = label;
-            if (waLink) {
-              const base = waLink.href.split("?")[0];
-              waLink.href = `${base}?text=${encodeURIComponent(
-                `Hello Garshat Atar, I want a quote for ${title} (${label}).`
-              )}`;
-            }
-          });
-        });
-      });
-    </script>
-  </body>
-</html>
+</main>
+<style>
+.hero{padding:2.6rem 0 3.4rem;background:radial-gradient(circle at 82% 25%,rgba(212,175,55,.2),transparent 45%),radial-gradient(circle at 12% 85%,rgba(11,79,58,.14),transparent 45%),var(--ivory)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.hero-line{font-size:1.12rem;margin:0}.hero-line .ar{color:var(--muted)}
+.hero-btns{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:1.5rem}
+.garzumi-stage{position:relative;justify-self:center;width:min(430px,88vw);aspect-ratio:1;border-radius:36px;background:linear-gradient(155deg,#0B4F3A,#10201A);border:1px solid rgba(212,175,55,.5);box-shadow:0 30px 60px rgba(16,32,26,.3);display:grid;place-items:center;cursor:pointer;animation:floaty 4.5s ease-in-out infinite}
+.garzumi-stage img{width:88%;height:88%;object-fit:contain;border-radius:26px}
+.garzumi-stage.wiggle{animation:wiggle .6s ease}
+.badge{position:absolute;background:var(--ivory);color:var(--ink);font-size:.78rem;font-weight:600;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--gold)}
+.badge1{top:16px;left:-10px}.badge2{bottom:16px;right:-10px}
+.garzumi-animated{animation:garzumiBounce 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes garzumiBounce{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-16px) scale(.98,1.03)}55%{transform:translateY(0) scale(1.03,.96)}70%{transform:translateY(-7px) scale(1,1.01)}}
+@media (prefers-reduced-motion:reduce){.garzumi-animated,.garzumi-stage{animation:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-3deg) scale(1.04)}60%{transform:rotate(3deg) scale(1.04)}}
+.size-strip{display:flex;align-items:flex-end;justify-content:center;gap:clamp(.6rem,4vw,3rem);flex-wrap:wrap;margin-top:1.6rem;background:#fffdf7;border:1px solid rgba(11,79,58,.1);border-radius:28px;padding:1.8rem 1rem 1.2rem}
+.size-strip figure{margin:0;text-align:center}
+.size-strip img{width:auto;object-fit:contain;display:block;margin:0 auto}
+.size-strip figcaption{margin-top:.5rem;font-size:1.05rem}
+.size-strip figcaption .ar{display:block;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{background:var(--card);border:1px solid rgba(11,79,58,.1);border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 32px rgba(16,32,26,.06);display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.visual{position:relative;height:240px;display:grid;place-items:center;background:radial-gradient(circle,#fff8e8,#f1e8d2);transition:background .35s;text-decoration:none}
+.visual img{height:218px;width:auto;object-fit:contain}
+.size-chip{position:absolute;top:12px;left:12px;background:var(--emerald);color:#fff;font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px}
+.info{padding:1.1rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.info h3{margin:0;line-height:1.3}.info h3 .ar{display:block;color:var(--muted);font-size:.88em;font-weight:500}
+.swatches{display:flex;gap:.55rem}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.swatch.active{border-color:var(--emerald);transform:scale(1.14)}
+.variant{margin:0;font-size:.9rem;color:var(--muted);font-weight:600}
+.band{background:var(--emerald)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:2rem}
+.step{position:relative;margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);border-radius:24px;padding:1.2rem .8rem;text-align:center;color:var(--ivory)}
+.step img{height:140px;width:auto;object-fit:contain;border-radius:16px}
+.step figcaption{margin-top:.7rem;line-height:1.3}
+.step figcaption .ar{display:block;color:#e9d9a8;font-size:.92em}
+.step-num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:700;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.follow{display:flex;gap:2rem;align-items:center;background:#fffdf7;border:1px solid rgba(11,79,58,.1);border-radius:28px;padding:2rem}
+.follow img{border-radius:22px}
+.follow .socials a{border-color:rgba(11,79,58,.4);color:var(--ink)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-btns{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.follow{flex-direction:column;text-align:center}.follow h2{text-align:center!important}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.badge1{left:8px}.badge2{right:8px}.size-strip img{max-height:130px}}
+@media(prefers-reduced-motion:reduce){.garzumi-stage{animation:none}}
+</style>
+<script>
+const stage=document.getElementById("garzumiStage"),video=document.getElementById("garzumiVideo"),pose=document.getElementById("garzumiPose");
+let timer;
+function react(){stage.classList.remove("wiggle");void stage.offsetWidth;stage.classList.add("wiggle");
+video.hidden=true;pose.hidden=false;clearTimeout(timer);
+timer=setTimeout(()=>{pose.hidden=true;video.hidden=false},1600);}
+stage.addEventListener("pointerdown",react);
+stage.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();react()}});
+document.querySelectorAll(".card[data-size]").forEach(card=>{
+const visual=card.querySelector("[data-visual]"),label=card.querySelector("[data-variant]"),link=card.querySelector("[data-wa]"),size=card.dataset.size;
+card.querySelectorAll(".swatch").forEach(btn=>btn.addEventListener("click",()=>{
+card.querySelectorAll(".swatch").forEach(s=>s.classList.remove("active"));btn.classList.add("active");
+label.innerHTML=btn.dataset.label+' · <span class="ar">'+btn.dataset.ar+'</span>';
+visual.style.background=`radial-gradient(circle, #fff8e8, ${btn.dataset.hex}40)`;
+link.href="https://wa.me/966554343042?text="+encodeURIComponent(`Hello Garshat, I want a quote for ${size} bottles (${btn.dataset.label}). Cap: ___ Quantity: ___`);
+}));});
+</script>
+</Base>
